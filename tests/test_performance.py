@@ -1,23 +1,10 @@
-"""
-Test Suite - Performance Tests
-
-Tests for real-time performance requirements and execution time constraints.
-These tests verify that the component meets the 50Hz operation requirement.
-"""
-
 import time
 import pytest
 from flight_phase import FlightData, FlightPhase, evaluate_flight_phase
 
 
 def test_100k_evaluations_complete_under_100ms():
-    """
-    GIVEN 100,000 consecutive evaluations WHEN executed THEN completes in under 100ms
 
-    Requirement: Component must run at 50Hz (20ms per cycle)
-    Target: Single evaluation ≤ 1ms
-    Verification: 100,000 evaluations in < 100ms
-    """
     # GIVEN - nominal cruise scenario
     input_data = FlightData(
         altitude_m=10000,
@@ -42,7 +29,7 @@ def test_100k_evaluations_complete_under_100ms():
 
 
 def test_performance_ground_phase():
-    """GIVEN ground phase scenario WHEN 100k evaluations THEN meets performance requirement"""
+
     # GIVEN
     input_data = FlightData(
         altitude_m=10,
@@ -67,7 +54,7 @@ def test_performance_ground_phase():
 
 
 def test_performance_takeoff_phase():
-    """GIVEN takeoff phase scenario WHEN 100k evaluations THEN meets performance requirement"""
+
     # GIVEN
     input_data = FlightData(
         altitude_m=200,
@@ -92,7 +79,7 @@ def test_performance_takeoff_phase():
 
 
 def test_performance_invalid_input():
-    """GIVEN invalid input scenario WHEN 100k evaluations THEN meets performance requirement"""
+
     # GIVEN
     input_data = FlightData(
         altitude_m=-100,
@@ -117,7 +104,7 @@ def test_performance_invalid_input():
 
 
 def test_performance_sensor_fault():
-    """GIVEN sensor fault scenario WHEN 100k evaluations THEN meets performance requirement"""
+
     # GIVEN
     input_data = FlightData(
         altitude_m=10000,
@@ -142,7 +129,7 @@ def test_performance_sensor_fault():
 
 
 def test_performance_worst_case_all_phases():
-    """GIVEN varying inputs across all phases WHEN evaluated THEN maintains performance"""
+
     # GIVEN - test data for all phases
     test_cases = [
         FlightData(10, 30, 0.0, 0.0, False, True),      # GROUND
@@ -171,7 +158,7 @@ def test_performance_worst_case_all_phases():
 
 
 def test_deterministic_execution_time():
-    """GIVEN same input WHEN evaluated multiple times THEN execution time is consistent"""
+
     # GIVEN
     input_data = FlightData(
         altitude_m=10000,

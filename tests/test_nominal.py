@@ -1,15 +1,9 @@
-"""
-Test Suite - Nominal Cases
-
-Tests for expected flight phase behavior under normal operating conditions.
-"""
-
 import pytest
 from flight_phase import FlightData, FlightPhase, evaluate_flight_phase
 
 
 def test_ground_phase_when_altitude_and_speed_low():
-    """GIVEN aircraft is stationary on ground WHEN evaluated THEN returns GROUND"""
+
     # GIVEN
     input_data = FlightData(
         altitude_m=10,
@@ -28,7 +22,7 @@ def test_ground_phase_when_altitude_and_speed_low():
 
 
 def test_ground_phase_when_at_zero_altitude_and_speed():
-    """GIVEN aircraft is at rest at zero altitude WHEN evaluated THEN returns GROUND"""
+
     # GIVEN
     input_data = FlightData(
         altitude_m=0,
@@ -47,7 +41,7 @@ def test_ground_phase_when_at_zero_altitude_and_speed():
 
 
 def test_takeoff_phase_when_climbing_from_low_altitude():
-    """GIVEN aircraft is accelerating upward at low altitude with positive pitch WHEN evaluated THEN returns TAKEOFF"""
+
     # GIVEN
     input_data = FlightData(
         altitude_m=200,
@@ -66,7 +60,7 @@ def test_takeoff_phase_when_climbing_from_low_altitude():
 
 
 def test_climb_phase_when_ascending_at_moderate_altitude():
-    """GIVEN aircraft is climbing steadily at moderate altitude WHEN evaluated THEN returns CLIMB"""
+
     # GIVEN
     input_data = FlightData(
         altitude_m=2000,
@@ -85,7 +79,7 @@ def test_climb_phase_when_ascending_at_moderate_altitude():
 
 
 def test_cruise_phase_when_level_flight_at_high_altitude():
-    """GIVEN aircraft is in level flight at cruise altitude WHEN evaluated THEN returns CRUISE"""
+
     # GIVEN
     input_data = FlightData(
         altitude_m=10000,
@@ -104,7 +98,7 @@ def test_cruise_phase_when_level_flight_at_high_altitude():
 
 
 def test_cruise_phase_with_slight_vertical_movement():
-    """GIVEN aircraft has minimal vertical speed at cruise altitude WHEN evaluated THEN returns CRUISE"""
+
     # GIVEN
     input_data = FlightData(
         altitude_m=12000,
@@ -123,7 +117,7 @@ def test_cruise_phase_with_slight_vertical_movement():
 
 
 def test_descent_phase_when_descending_at_high_altitude():
-    """GIVEN aircraft is descending at high altitude WHEN evaluated THEN returns DESCENT"""
+
     # GIVEN
     input_data = FlightData(
         altitude_m=8000,
@@ -142,7 +136,7 @@ def test_descent_phase_when_descending_at_high_altitude():
 
 
 def test_approach_phase_when_descending_at_low_altitude():
-    """GIVEN aircraft is descending below approach threshold WHEN evaluated THEN returns APPROACH"""
+
     # GIVEN
     input_data = FlightData(
         altitude_m=500,

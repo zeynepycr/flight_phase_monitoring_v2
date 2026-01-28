@@ -1,15 +1,9 @@
-"""
-Test Suite - Fault Injection Tests
-
-Tests for system behavior under fault conditions and sensor failures.
-"""
-
 import pytest
 from flight_phase import FlightData, FlightPhase, evaluate_flight_phase
 
 
 def test_fault_when_sensor_health_not_ok():
-    """GIVEN sensor health is not OK WHEN evaluated THEN returns FAULT"""
+
     # GIVEN
     input_data = FlightData(
         altitude_m=10000,
@@ -28,7 +22,7 @@ def test_fault_when_sensor_health_not_ok():
 
 
 def test_fault_overrides_ground_phase():
-    """GIVEN sensor fault during ground phase WHEN evaluated THEN FAULT takes precedence"""
+
     # GIVEN
     input_data = FlightData(
         altitude_m=10,
@@ -47,7 +41,7 @@ def test_fault_overrides_ground_phase():
 
 
 def test_fault_overrides_cruise_phase():
-    """GIVEN sensor fault during cruise phase WHEN evaluated THEN FAULT takes precedence"""
+
     # GIVEN
     input_data = FlightData(
         altitude_m=12000,
@@ -66,7 +60,7 @@ def test_fault_overrides_cruise_phase():
 
 
 def test_fault_overrides_takeoff_phase():
-    """GIVEN sensor fault during takeoff phase WHEN evaluated THEN FAULT takes precedence"""
+
     # GIVEN
     input_data = FlightData(
         altitude_m=200,
@@ -85,7 +79,7 @@ def test_fault_overrides_takeoff_phase():
 
 
 def test_fault_when_no_phase_conditions_match():
-    """GIVEN valid inputs but no phase matches WHEN evaluated THEN returns FAULT"""
+
     # GIVEN - scenario that doesn't match any phase
     input_data = FlightData(
         altitude_m=100,
@@ -104,7 +98,7 @@ def test_fault_when_no_phase_conditions_match():
 
 
 def test_fault_when_descending_at_low_altitude_slowly():
-    """GIVEN slow descent at low altitude WHEN evaluated THEN may return FAULT if no match"""
+
     # GIVEN - descending but not fast enough for APPROACH
     input_data = FlightData(
         altitude_m=800,

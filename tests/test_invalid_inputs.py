@@ -1,15 +1,9 @@
-"""
-Test Suite - Invalid Input Tests
-
-Tests for input validation and handling of out-of-range sensor values.
-"""
-
 import pytest
 from flight_phase import FlightData, FlightPhase, evaluate_flight_phase
 
 
 def test_invalid_input_when_altitude_below_minimum():
-    """GIVEN altitude below valid range WHEN evaluated THEN returns INVALID_INPUT"""
+
     # GIVEN
     input_data = FlightData(
         altitude_m=-10,
@@ -28,7 +22,7 @@ def test_invalid_input_when_altitude_below_minimum():
 
 
 def test_invalid_input_when_altitude_above_maximum():
-    """GIVEN altitude above valid range WHEN evaluated THEN returns INVALID_INPUT"""
+
     # GIVEN
     input_data = FlightData(
         altitude_m=50000,
@@ -47,7 +41,7 @@ def test_invalid_input_when_altitude_above_maximum():
 
 
 def test_invalid_input_when_airspeed_below_minimum():
-    """GIVEN airspeed below valid range WHEN evaluated THEN returns INVALID_INPUT"""
+
     # GIVEN
     input_data = FlightData(
         altitude_m=5000,
@@ -66,7 +60,7 @@ def test_invalid_input_when_airspeed_below_minimum():
 
 
 def test_invalid_input_when_airspeed_above_maximum():
-    """GIVEN airspeed above valid range WHEN evaluated THEN returns INVALID_INPUT"""
+
     # GIVEN
     input_data = FlightData(
         altitude_m=8000,
@@ -85,7 +79,7 @@ def test_invalid_input_when_airspeed_above_maximum():
 
 
 def test_invalid_input_when_vertical_speed_below_minimum():
-    """GIVEN vertical speed below valid range WHEN evaluated THEN returns INVALID_INPUT"""
+
     # GIVEN
     input_data = FlightData(
         altitude_m=5000,
@@ -104,7 +98,7 @@ def test_invalid_input_when_vertical_speed_below_minimum():
 
 
 def test_invalid_input_when_vertical_speed_above_maximum():
-    """GIVEN vertical speed above valid range WHEN evaluated THEN returns INVALID_INPUT"""
+
     # GIVEN
     input_data = FlightData(
         altitude_m=2000,
@@ -123,7 +117,7 @@ def test_invalid_input_when_vertical_speed_above_maximum():
 
 
 def test_invalid_input_when_pitch_below_minimum():
-    """GIVEN pitch below valid range WHEN evaluated THEN returns INVALID_INPUT"""
+
     # GIVEN
     input_data = FlightData(
         altitude_m=3000,
@@ -142,7 +136,7 @@ def test_invalid_input_when_pitch_below_minimum():
 
 
 def test_invalid_input_when_pitch_above_maximum():
-    """GIVEN pitch above valid range WHEN evaluated THEN returns INVALID_INPUT"""
+
     # GIVEN
     input_data = FlightData(
         altitude_m=1000,
@@ -161,7 +155,7 @@ def test_invalid_input_when_pitch_above_maximum():
 
 
 def test_invalid_input_overrides_sensor_fault():
-    """GIVEN invalid input AND sensor fault WHEN evaluated THEN INVALID_INPUT takes precedence"""
+
     # GIVEN
     input_data = FlightData(
         altitude_m=-100,
@@ -180,7 +174,7 @@ def test_invalid_input_overrides_sensor_fault():
 
 
 def test_invalid_input_when_multiple_parameters_out_of_range():
-    """GIVEN multiple parameters out of range WHEN evaluated THEN returns INVALID_INPUT"""
+
     # GIVEN
     input_data = FlightData(
         altitude_m=60000,
@@ -199,7 +193,6 @@ def test_invalid_input_when_multiple_parameters_out_of_range():
 
 
 def test_valid_input_at_altitude_minimum_boundary():
-    """GIVEN altitude at minimum valid value WHEN evaluated THEN processes normally"""
     # GIVEN
     input_data = FlightData(
         altitude_m=0,
@@ -218,7 +211,7 @@ def test_valid_input_at_altitude_minimum_boundary():
 
 
 def test_valid_input_at_all_maximum_boundaries():
-    """GIVEN all parameters at maximum valid values WHEN evaluated THEN processes normally"""
+
     # GIVEN
     input_data = FlightData(
         altitude_m=45000,

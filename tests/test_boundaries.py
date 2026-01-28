@@ -238,7 +238,7 @@ def test_approach_at_altitude_threshold():
 
 
 def test_maximum_valid_altitude():
-    """GIVEN altitude at maximum valid range WHEN evaluated THEN processes normally"""
+
     # GIVEN
     input_data = FlightData(
         altitude_m=45000,
@@ -257,7 +257,7 @@ def test_maximum_valid_altitude():
 
 
 def test_maximum_valid_airspeed():
-    """GIVEN airspeed at maximum valid range WHEN evaluated THEN processes normally"""
+
     # GIVEN
     input_data = FlightData(
         altitude_m=8000,
