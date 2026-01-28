@@ -219,7 +219,7 @@ All performance tests consistently pass with execution times well below limits:
 5. **No External Dependencies**: Runtime requires only Python standard library
 6. **Sensor Update Rate**: Inputs updated at 50Hz with synchronized timestamps
 
-## 🛡Engineering Questions & Answers
+## Engineering Questions & Answers
 
 ### 1. Why is worst-case execution time more important than average execution time?
 
@@ -266,9 +266,3 @@ Our performance tests detect regressions by enforcing strict time limits. Any ch
 
 The deterministic design, pure functions, and comprehensive testing in this implementation provide a solid foundation, but production avionics would require additional verification artifacts, formal methods, and likely reimplementation in a certified language.
 
-## Notes
-
-- **Code Clarity Over Cleverness**: The implementation prioritizes readability and maintainability
-- **Determinism First**: All optimizations respect deterministic behavior requirements
-- **CI/CD Mandatory**: All submissions must have passing CI pipeline
-- **Zero Tolerance**: No warnings, no skipped tests, no coverage exceptions
